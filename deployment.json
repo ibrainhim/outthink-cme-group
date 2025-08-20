@@ -1,0 +1,26 @@
+{
+  "oauthScopes": ["https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/userinfo.profile", "https://www.googleapis.com/auth/gmail.addons.current.message.action", "https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.addons.execute"],
+  "addOns": {
+    "common": {
+      "name": "Report Message",
+      "logoUrl": "https://anti-phish.outthink.io/main/assets/icon-128.png",
+      "layoutProperties": {
+        "primaryColor": "#000000",
+        "secondaryColor": "#4C5AFF"
+      },
+      "homepageTrigger": {
+        "runFunction": "https://mail-report.outthink.io/api/homepage"
+      }
+    },
+    "gmail": {
+      "contextualTriggers": [{
+        "unconditional": {
+        },
+        "onTriggerFunction": "https://mail-report.outthink.io/api/contextual"
+      }]
+    },
+    "httpOptions": {
+      "granularOauthPermissionSupport": "OPT_IN"
+    }
+  }
+}
